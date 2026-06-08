@@ -1,0 +1,124 @@
+:root {
+  --bg: #0f1020;
+  --card: #1a1b33;
+  --card-2: #222347;
+  --text: #e9e9f5;
+  --muted: #9a9ab8;
+  --accent: #8b7bf0;
+  --accent-2: #5ed1c4;
+  --calm: #4caf50;
+  --watch: #ffd54f;
+  --elevated: #ff9800;
+  --high: #ef5350;
+  --radius: 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 80% -10%, #2a2b55 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 32px; border-bottom: 1px solid #2a2b50;
+}
+.brand { display: flex; gap: 14px; align-items: center; }
+.logo { font-size: 34px; }
+h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+.tagline { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  transition: transform .08s ease, opacity .2s ease;
+}
+.btn:hover { transform: translateY(-1px); opacity: .92; }
+.btn.ghost { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.badge {
+  font-size: 12px; color: var(--muted); border: 1px solid #34355f;
+  padding: 5px 10px; border-radius: 999px;
+}
+.badge.live { color: var(--accent-2); border-color: var(--accent-2); }
+
+main { padding: 28px 32px 60px; }
+.grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.card {
+  background: linear-gradient(160deg, var(--card), var(--card-2));
+  border: 1px solid #2c2d55; border-radius: var(--radius);
+  padding: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+.card.wide { grid-column: span 2; }
+.card h2 { margin: 0 0 14px; font-size: 16px; }
+canvas { max-width: 100%; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+/* Gauge */
+.gauge-card { text-align: center; }
+.gauge { position: relative; display: inline-block; }
+.gauge-readout {
+  position: absolute; bottom: 6px; left: 0; right: 0; text-align: center;
+}
+#burnout-score { font-size: 40px; font-weight: 700; }
+.of { color: var(--muted); font-size: 16px; }
+.band {
+  display: inline-block; margin-top: 4px; padding: 3px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+}
+.band.calm { background: rgba(76,175,80,.18); color: #7fdc83; }
+.band.watch { background: rgba(255,213,79,.18); color: #ffd54f; }
+.band.elevated { background: rgba(255,152,0,.18); color: #ffb74d; }
+.band.high { background: rgba(239,83,80,.2); color: #ff8a85; }
+.drivers { list-style: none; padding: 0; margin: 14px 0 0; text-align: left; }
+.drivers li { font-size: 13px; color: var(--muted); padding: 4px 0; }
+.drivers li::before { content: "• "; color: var(--accent); }
+
+/* Weather + check-in */
+.weather { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.weather-icon { font-size: 44px; }
+.checkin { display: flex; gap: 8px; }
+.checkin input, textarea {
+  flex: 1; background: #14152b; border: 1px solid #34355f; color: var(--text);
+  border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit;
+}
+textarea { width: 100%; resize: vertical; margin-bottom: 10px; }
+
+/* Tone coach */
+#tone-result { margin-top: 14px; }
+.tone-box {
+  background: #14152b; border: 1px solid #34355f; border-radius: 10px;
+  padding: 12px 14px; margin-top: 10px;
+}
+.tone-box .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.verdict { font-weight: 700; }
+.verdict.soften { color: #ffb74d; }
+.verdict.send { color: #7fdc83; }
+
+/* Nudges */
+.nudges { list-style: none; padding: 0; margin: 16px 0 0; }
+.nudges li {
+  background: #14152b; border-left: 3px solid var(--accent);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.nudges .n-title { font-weight: 700; margin-bottom: 4px; }
+.nudges .n-body { color: var(--muted); font-size: 14px; }
+.nudges .n-tag {
+  display: inline-block; font-size: 11px; color: var(--accent-2);
+  margin-top: 6px; text-transform: uppercase; letter-spacing: .5px;
+}
+
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .card.wide { grid-column: span 1; }
+}

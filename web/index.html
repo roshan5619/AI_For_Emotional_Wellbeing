@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura — Emotional Well-being Companion</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">💜</span>
+      <div>
+        <h1>Aura</h1>
+        <p class="tagline">The emotional weather of your workday</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="llm-badge" class="badge">offline mode</span>
+      <button id="seed-btn" class="btn ghost">Load Maya's week</button>
+      <button id="refresh-btn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- Burnout gauge -->
+      <div class="card gauge-card">
+        <h2>Burnout risk</h2>
+        <div class="gauge">
+          <canvas id="gauge" width="220" height="140"></canvas>
+          <div class="gauge-readout">
+            <span id="burnout-score">0</span><span class="of">/100</span>
+            <div id="burnout-band" class="band calm">calm</div>
+          </div>
+        </div>
+        <ul id="drivers" class="drivers"></ul>
+      </div>
+
+      <!-- Mood weather -->
+      <div class="card">
+        <h2>Mood weather</h2>
+        <div id="weather" class="weather">
+          <div class="weather-icon" id="weather-icon">⛅</div>
+          <p id="weather-text">Log a check-in to see your weather.</p>
+        </div>
+        <div class="checkin">
+          <input id="checkin-input" type="text"
+                 placeholder="How are you, really?" />
+          <button id="checkin-btn" class="btn">Check in</button>
+        </div>
+        <p id="checkin-result" class="muted"></p>
+      </div>
+
+      <!-- 7-day trend -->
+      <div class="card wide">
+        <h2>7-day trend</h2>
+        <canvas id="trend"></canvas>
+      </div>
+
+      <!-- Emotion mix -->
+      <div class="card">
+        <h2>Emotion mix</h2>
+        <canvas id="mix"></canvas>
+      </div>
+
+      <!-- Where signals come from -->
+      <div class="card">
+        <h2>Where Aura is listening</h2>
+        <canvas id="sources"></canvas>
+      </div>
+
+      <!-- Tone coach -->
+      <div class="card wide">
+        <h2>Send or Soften — tone coach</h2>
+        <p class="muted">Paste a tense message or email draft. Aura suggests a calmer rewrite.</p>
+        <textarea id="tone-input" rows="3"
+          placeholder="e.g. This is wrong, why would you not just reuse the existing client?"></textarea>
+        <button id="tone-btn" class="btn">Check tone</button>
+        <div id="tone-result"></div>
+      </div>
+
+      <!-- Nudges feed -->
+      <div class="card wide">
+        <h2>Aura's nudges</h2>
+        <button id="nudge-btn" class="btn ghost">Get a nudge</button>
+        <ul id="nudges" class="nudges"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Aura keeps your data on your machine. Privacy-first by design.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

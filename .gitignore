@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+
+# Environment / secrets
+.env
+
+# Aura local data
+*.db
+*.sqlite3
+aura.db
+
+# IDE
+.idea/
+.vscode/
+
+# Large datasets & artifacts (see Data/README.md to obtain)
+Data/text_datasets/*.csv
+Data/Audio_datasets/
+Models/
+results/
+logs/
+
+# Reports / binaries
+*.docx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML model cache
+.cache/
